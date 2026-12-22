@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chef's Rush: The Last Order</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Ambient Kitchen Background -->
+    <div class="kitchen-bg" aria-hidden="true">
+      <div class="kitchen-glow glow-1"></div>
+      <div class="kitchen-glow glow-2"></div>
+      <div class="kitchen-tiles"></div>
+    </div>
+
+    <!-- WELCOME SCREEN -->
+    <section id="welcome-screen" class="screen active" aria-label="Welcome Screen">
+      <div class="welcome-card glass-panel">
+        <div class="brand-badge">BISTRO EDITION</div>
+        <div class="hero-icon" aria-hidden="true">👨‍🍳</div>
+        <h1 class="game-title">Chef's Rush</h1>
+        <p class="game-subtitle">The Last Order</p>
+        <p class="welcome-desc">
+          Customers are hungry and the clock is ticking! Select the exact ingredients
+          in the right order to craft burgers, pizzas, sandwiches, and more before time runs out.
+        </p>
+
+        <div class="best-stats-bar">
+          <div class="stat-pill">
+            <span class="stat-label">Best Score</span>
+            <span id="welcome-best-score" class="stat-value">0</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Total Coins</span>
+            <span id="welcome-total-coins" class="stat-value">0</span>
+          </div>
+        </div>
+
+        <div class="difficulty-section">
+          <span class="section-label">Select Difficulty</span>
+          <div class="difficulty-grid" role="radiogroup" aria-label="Difficulty">
+            <button type="button" class="diff-btn" data-diff="easy">
+              <span class="diff-name">Easy</span>
+              <span class="diff-meta">Relaxed timers</span>
+            </button>
+            <button type="button" class="diff-btn active" data-diff="normal">
+              <span class="diff-name">Normal</span>
+              <span class="diff-meta">Dinner rush</span>
+            </button>
+            <button type="button" class="diff-btn" data-diff="hard">
+              <span class="diff-name">Hard</span>
+              <span class="diff-meta">Fast &amp; fiery</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="welcome-actions">
+          <button type="button" id="play-btn" class="btn btn-primary btn-lg">
+            <span>Start Cooking</span>
+            <span class="btn-icon" aria-hidden="true">🔥</span>
+          </button>
+          <button type="button" id="welcome-mute-btn" class="btn btn-ghost" aria-label="Toggle Sound">
+            <span class="sound-icon">🔊</span>
+            <span class="sound-text">Sound On</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME SCREEN -->
+    <section id="game-screen" class="screen" aria-label="Kitchen Gameplay">
+      <!-- Top HUD -->
+      <header class="hud-bar glass-panel">
+        <div class="hud-left">
+          <div class="hud-item">
+            <span class="hud-label">Score</span>
+            <span id="hud-score" class="hud-value">0</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Coins</span>
+            <span id="hud-coins" class="hud-value coin-val">🪙 0</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Level</span>
+            <span id="hud-level" class="hud-value">1</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">Best</span>
+            <span id="hud-best" class="hud-value">0</span>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div id="combo-badge" class="combo-badge hidden">
+            <span>🔥</span>
+            <span id="combo-text">2x Streak!</span>
+          </div>
+          <div class="lives-display" id="hud-lives" aria-label="Lives remaining">
+            ❤️❤️❤️
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button type="button" id="game-mute-btn" class="icon-btn" title="Mute / Unmute" aria-label="Mute or Unmute">
+            🔊
+          </button>
+          <button type="button" id="pause-btn" class="icon-btn" title="Pause Game" aria-label="Pause Game">
+            ⏸️
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Kitchen Workspace -->
+      <main class="kitchen-stage">
+        <!-- Customer & Order Ticket -->
+        <section class="customer-zone" aria-label="Current Customer Order">
+          <div id="customer-card" class="customer-card glass-panel">
+            <div class="customer-header">
+              <div class="customer-profile">
+                <div id="customer-avatar" class="customer-avatar" aria-hidden="true">🧑</div>
+                <div>
+                  <div id="customer-name" class="customer-name">Alex</div>
+                  <div id="customer-mood" class="customer-mood">Ready to order</div>
+                </div>
+              </div>
+              <div class="timer-pill">
+                <span id="timer-seconds" class="timer-seconds">20s</span>
+              </div>
+            </div>
+
+            <div class="timer-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+              <div id="timer-bar" class="timer-bar"></div>
+            </div>
+
+            <div class="order-ticket">
+              <div class="dish-header">
+                <span id="dish-icon" class="dish-icon" aria-hidden="true">🍔</span>
+                <div>
+                  <div class="order-label">CURRENT ORDER</div>
+                  <h2 id="dish-name" class="dish-name">Classic Burger</h2>
+                </div>
+                <div class="dish-reward">
+                  <span id="dish-points">+100 pts</span>
+                </div>
+              </div>
+
+              <div class="recipe-label">Required Ingredients (in exact order):</div>
+              <div id="recipe-sequence" class="recipe-sequence">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Prep Counter & Feedback -->
+        <section class="prep-zone glass-panel" aria-label="Prep Counter">
+          <div class="prep-header">
+            <span class="prep-title">Your Prep Tray</span>
+            <span id="prep-progress" class="prep-progress">0 / 0</span>
+          </div>
+
+          <div id="prep-tray" class="prep-tray">
+            <div class="tray-placeholder">Click ingredients below in order...</div>
+          </div>
+
+          <div id="cooking-station" class="cooking-station hidden" aria-live="polite">
+            <div class="cooking-label">
+              <span class="sizzle-icon" aria-hidden="true">🍳</span>
+              <span>Cooking your dish...</span>
+            </div>
+            <div class="cooking-track">
+              <div id="cooking-bar" class="cooking-bar"></div>
+            </div>
+          </div>
+
+          <div id="feedback-toast" class="feedback-toast hidden" role="status" aria-live="polite"></div>
+
+          <div class="prep-actions">
+            <button type="button" id="undo-btn" class="btn btn-secondary">
+              ↩️ Undo
+            </button>
+            <button type="button" id="clear-btn" class="btn btn-secondary">
+              🗑️ Clear
+            </button>
+            <button type="button" id="serve-btn" class="btn btn-primary">
+              🔥 Cook &amp; Serve
+            </button>
+          </div>
+        </section>
+
+        <!-- Ingredient Pantry -->
+        <section class="pantry-zone glass-panel" aria-label="Ingredient Pantry">
+          <div class="pantry-header">
+            <span class="pantry-title">Ingredient Pantry</span>
+            <span class="pantry-hint">Tap to add to tray</span>
+          </div>
+          <div id="ingredients-grid" class="ingredients-grid">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+      </main>
+    </section>
+
+    <!-- PAUSE MODAL -->
+    <div id="pause-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="modal-card glass-panel">
+        <div class="modal-icon" aria-hidden="true">⏸️</div>
+        <h2 id="pause-title" class="modal-title">Kitchen Paused</h2>
+        <p class="modal-desc">Take a breather, Chef! The orders are waiting.</p>
+        <div class="modal-actions">
+          <button type="button" id="resume-btn" class="btn btn-primary">Resume</button>
+          <button type="button" id="restart-from-pause-btn" class="btn btn-secondary">Restart</button>
+          <button type="button" id="quit-btn" class="btn btn-ghost">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAME OVER SCREEN -->
+    <section id="gameover-screen" class="screen" aria-label="Game Over Screen">
+      <div class="gameover-card glass-panel">
+        <div class="modal-icon" aria-hidden="true">🏁</div>
+        <h2 class="game-title">Shift Complete!</h2>
+        <div id="new-record-badge" class="new-record-badge hidden">🏆 NEW BEST SCORE!</div>
+
+        <div class="gameover-stats">
+          <div class="go-stat">
+            <span class="go-label">Final Score</span>
+            <span id="go-score" class="go-value">0</span>
+          </div>
+          <div class="go-stat">
+            <span class="go-label">Coins Earned</span>
+            <span id="go-coins" class="go-value coin-val">🪙 0</span>
+          </div>
+          <div class="go-stat">
+            <span class="go-label">Orders Served</span>
+            <span id="go-orders" class="go-value">0</span>
+          </div>
+          <div class="go-stat">
+            <span class="go-label">Best Streak</span>
+            <span id="go-streak" class="go-value">0</span>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="play-again-btn" class="btn btn-primary btn-lg">Play Again 🔥</button>
+          <button type="button" id="go-menu-btn" class="btn btn-ghost">Main Menu</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
